@@ -1,0 +1,27 @@
+name: Automated Guest Post Outreach
+
+on:
+  schedule:
+    - cron: '0 */2 * * *' # Har 2 ghante baad run hoga
+  workflow_dispatch:
+
+jobs:
+  run-outreach:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Create Google credentials file from Secret
+        run: echo "${{ secrets.GOOGLE_CREDS_JSON }}" > google_creds.json
+
+      - name: Run Outreach Script
+        run: python main.py
